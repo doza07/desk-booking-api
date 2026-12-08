@@ -1,7 +1,5 @@
-package com.doza.deskbooking.api;
+package com.doza.deskbooking.exception;
 
-import com.doza.deskbooking.exception.BookingConflictException;
-import com.doza.deskbooking.exception.DeskNotFoundException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -30,8 +28,10 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ProblemDetail handleIntegrity(DataIntegrityViolationException ex) {
         Throwable cause = ex.getMostSpecificCause();
-        if (cause instanceof SQLException sql && sql.getSQLState().equals("23P01")) {
-            return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "Time slot is already booked");
+        if (checkSQLState(cause, "23P01")) {
+            return getProblemDetail("Time slot is already booked");
+        } else if (checkSQLState(cause, "23505")) {
+            return getProblemDetail("Desk with this name already exists");
         }
         return ProblemDetail.forStatusAndDetail(
                 HttpStatus.INTERNAL_SERVER_ERROR, "Data integrity violation");
@@ -49,5 +49,13 @@ public class GlobalExceptionHandler {
 
         problem.setProperty("errors", errors);
         return problem;
+    }
+
+    private boolean checkSQLState (Throwable cause, String state) {
+        return cause instanceof SQLException sql && sql.getSQLState().equals(state);
+    }
+
+    private ProblemDetail getProblemDetail (String detail) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, detail);
     }
 }

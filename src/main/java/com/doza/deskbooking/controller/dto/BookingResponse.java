@@ -1,4 +1,4 @@
-package com.doza.deskbooking.api;
+package com.doza.deskbooking.controller.dto;
 
 import com.doza.deskbooking.domain.Booking;
 

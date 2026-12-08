@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.NoSuchElementException;
 
 @Service
@@ -38,5 +39,12 @@ public class BookingService {
         return bookingRepository.save(new Booking(
                 desk, userName, start, end
         ));
+    }
+
+    public List<Booking> findByDesk(Long deskId) {
+        if (!deskRepository.existsById(deskId)) {
+            throw new DeskNotFoundException(deskId);
+        }
+        return bookingRepository.findByDeskIdOrderByStartTimeAsc(deskId);
     }
 }

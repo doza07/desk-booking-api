@@ -7,6 +7,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.time.Instant;
+import java.util.List;
 
 @Repository
 public interface BookingRepository extends JpaRepository<Booking, Long> {
@@ -21,6 +22,7 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
                        @Param("start") Instant start,
                        @Param("end") Instant end);
 
-    //    boolean existsByDeskIdAndStartTimeLessThanAndEndTimeGreaterThan(
-//            Long deskId, Instant end, Instant start);
+    List<Booking> findByDeskIdOrderByStartTimeAsc(Long deskId);
+
+    //    boolean existsByDeskIdAndStartTimeLessThanAndEndTimeGreaterThan(Long deskId, Instant end, Instant start);
 }
