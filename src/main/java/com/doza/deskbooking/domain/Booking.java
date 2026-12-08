@@ -45,6 +45,26 @@ public class Booking {
         this.endTime = endTime;
     }
 
+    public Long getId() {
+        return id;
+    }
+
+    public Desk getDesk() {
+        return desk;
+    }
+
+    public String getUserName() {
+        return userName;
+    }
+
+    public Instant getStartTime() {
+        return startTime;
+    }
+
+    public Instant getEndTime() {
+        return endTime;
+    }
+
     @Override
     public String toString() {
         return "Booking{" +

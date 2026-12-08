@@ -24,10 +24,10 @@ class BookingRepositoryTest {
     static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:19");
 
     @Autowired
-    DeskRepository deskRepository;
+    private DeskRepository deskRepository;
 
     @Autowired
-    BookingRepository bookingRepository;
+    private BookingRepository bookingRepository;
 
     @Test
     void hasOverlap_returnsFalse_whenHeadFree() {
