@@ -8,6 +8,7 @@ import com.doza.deskbooking.repository.BookingRepository;
 import com.doza.deskbooking.repository.DeskRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.util.NoSuchElementException;
@@ -24,8 +25,9 @@ public class BookingService {
         this.deskRepository = deskRepository;
     }
 
+    @Transactional
     public Booking create(Long deskId, String userName, Instant start, Instant end) {
-        Desk desk = deskRepository.findById(deskId).orElseThrow(
+        Desk desk = deskRepository.findByIdForUpdate(deskId).orElseThrow(
                 () -> new DeskNotFoundException(deskId)
         );
 

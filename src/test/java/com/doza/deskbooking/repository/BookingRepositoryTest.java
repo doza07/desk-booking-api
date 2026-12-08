@@ -6,14 +6,14 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
 import java.time.Instant;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 @DataJpaTest
 @Testcontainers
@@ -108,6 +108,15 @@ class BookingRepositoryTest {
         bookingRepository.save(new Booking(desk1, "alice", at(10), at(13)));
 
         assertFalse(bookingRepository.hasOverlap(desk2.getId(), at(11), at(12)));
+    }
+
+    @Test
+    void save_throws_whenBookingsOverlapOnSameDesk() {
+        Desk desk = deskRepository.save(new Desk("A1"));
+        bookingRepository.save(new Booking(desk, "alice", at(10), at(12)));
+
+        assertThrows(DataIntegrityViolationException.class, () ->
+                bookingRepository.saveAndFlush(new Booking(desk, "bob", at(11), at(13))));
     }
 
     private static Instant at(int hour) {
