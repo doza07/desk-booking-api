@@ -33,7 +33,7 @@ class BookingServiceTest {
 
     @Test
     void create_throws_whenDeskNotFound() {
-        when(deskRepository.findById(1L)).thenReturn(Optional.empty());
+        when(deskRepository.findByIdForUpdate(1L)).thenReturn(Optional.empty());
 
         assertThrows(DeskNotFoundException.class,
                 () -> bookingService.create(1L, "alice", at(10), at(12)));
@@ -42,7 +42,7 @@ class BookingServiceTest {
 
     @Test
     void create_throws_whenTimeSlotBooked() {
-        when(deskRepository.findById(1L)).thenReturn(Optional.of(new Desk("A1")));
+        when(deskRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(new Desk("A1")));
         when(bookingRepository.hasOverlap(1L, at(10), at(12))).thenReturn(true);
 
         assertThrows(BookingConflictException.class,
@@ -52,7 +52,7 @@ class BookingServiceTest {
 
     @Test
     void create_savesBooking_whenSlotFree() {
-        when(deskRepository.findById(1L)).thenReturn(Optional.of(new Desk("A1")));
+        when(deskRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(new Desk("A1")));
         when(bookingRepository.hasOverlap(1L, at(10), at(12))).thenReturn(false);
         when(bookingRepository.save(any())).thenAnswer(inv -> inv.getArgument(0));
 

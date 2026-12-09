@@ -51,19 +51,12 @@ Requirements: JDK 21, Docker.
    POSTGRES_DB=book
    ```
 
-2. Start the database:
+2. Start the application with db:
 
    ```
-   docker compose up -d db
+   docker compose up --build
    ```
 
-3. Start the application:
-
-   ```
-   ./mvnw spring-boot:run
-   ```
-
-   Flyway applies the migrations on startup. The API is available at `http://localhost:8080`.
 
 ## Running tests
 
